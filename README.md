@@ -55,11 +55,10 @@ la API, por lo que desplegarlo ahora hará pública esa plantilla, no una interf
    `SPRING_JPA_HIBERNATE_DDL_AUTO` y `SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT` ya vienen
    preconfiguradas.
 3. Para `APPLICATION_SECURITY_JWT_SECRET_KEY`, genera una clave Base64 segura y única.
-   `BREVO_API_KEY` y las tres variables `TWILIO_*` son necesarias para correo y WhatsApp.
-4. Después del primer despliegue de Vercel, configura `APP_CORS_ALLOWED_ORIGIN_PATTERNS`
-   en Render con el origen exacto del frontend (por ejemplo, `https://mi-crm.vercel.app`).
-   Para permitir previews de Vercel también puedes añadir `https://*.vercel.app`, separado
-   por coma. Render reiniciará la API al guardar el cambio.
+   `BREVO_API_KEY` y las tres variables `TWILIO_*` habilitan correo y WhatsApp; la API
+   puede iniciar sin ellas, pero esas integraciones quedarán desactivadas.
+4. `APP_CORS_ALLOWED_ORIGIN_PATTERNS` incluye el origen Vercel configurado en `render.yaml`.
+   Si cambia el dominio del frontend, actualiza el valor en Render y reinicia la API.
 
 Los servicios gratuitos pueden suspenderse por inactividad o tener límites de uso. La
 documentación de la API quedará disponible en `https://<api-de-render>/swagger-ui/index.html`.

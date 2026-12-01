@@ -23,11 +23,20 @@ public class TwilioWhatsAppService {
 
     @PostConstruct
     public void init() {
+        if (!isConfigured()) {
+            log.warn("Twilio WhatsApp is disabled because its credentials are not configured");
+            return;
+        }
+
         Twilio.init(accountSid, authToken);
         log.info("Twilio inicializado correctamente");
     }
 
     public String enviarMensaje(String toPhone, String body) {
+        if (!isConfigured()) {
+            throw new IllegalStateException("Twilio WhatsApp is not configured");
+        }
+
         try {
             // Aseguramos formato whatsapp:+549...
             String toFormatted = toPhone.startsWith("whatsapp:") ? toPhone : "whatsapp:" + toPhone;
@@ -44,5 +53,13 @@ public class TwilioWhatsAppService {
             log.error("Error Twilio: {}", e.getMessage());
             throw new RuntimeException("Error al enviar WhatsApp a través de Twilio", e);
         }
+    }
+
+    private boolean isConfigured() {
+        return hasText(accountSid) && hasText(authToken) && hasText(whatsappFrom);
+    }
+
+    private boolean hasText(String value) {
+        return value != null && !value.isBlank();
     }
 }
