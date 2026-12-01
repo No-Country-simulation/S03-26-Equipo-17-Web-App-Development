@@ -4,13 +4,14 @@ import jakarta.annotation.PostConstruct;
 import nocountry.crm.feature.auth.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -33,8 +34,21 @@ public class JwtService {
     // Se ejecuta una sola vez cuando Spring levanta este servicio
     @PostConstruct
     protected void init() {
-        byte[] keyBytes = Decoders.BASE64.decode(secretKey);
+        byte[] keyBytes = decodeSecretKey();
         this.cachedSignInKey = Keys.hmacShaKeyFor(keyBytes);
+    }
+
+    private byte[] decodeSecretKey() {
+        try {
+            byte[] decodedKey = Base64.getDecoder().decode(secretKey);
+            if (decodedKey.length >= 32) {
+                return decodedKey;
+            }
+        } catch (IllegalArgumentException ignored) {
+            // Non-Base64 secrets are used as UTF-8 bytes.
+        }
+
+        return secretKey.getBytes(StandardCharsets.UTF_8);
     }
 
     public String extractUsername(String token) {
