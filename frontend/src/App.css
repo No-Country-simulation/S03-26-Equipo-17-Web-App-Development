@@ -1352,7 +1352,7 @@
 .auth-page {
   display: grid;
   min-height: 100vh;
-  grid-template-columns: minmax(330px, 0.92fr) minmax(440px, 1.08fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   background: #fff;
 }
 
