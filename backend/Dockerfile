@@ -1,15 +1,15 @@
-FROM maven:3.9.6-eclipse-temurin-21-jammy AS build
+FROM maven:3.9.14-eclipse-temurin-25 AS build
 WORKDIR /app
 
 COPY . .
 
 RUN chmod +x mvnw && ./mvnw clean package -DskipTests
 
-FROM eclipse-temurin:21-jre-jammy
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 7860
 
-ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=7860"]
+ENTRYPOINT ["sh", "-c", "exec java -jar app.jar --server.port=${PORT:-${SERVER_PORT:-7860}}"]
