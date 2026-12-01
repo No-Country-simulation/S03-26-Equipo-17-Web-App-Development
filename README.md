@@ -30,15 +30,20 @@ El proyecto se divide en los siguientes componentes principales:
 ## Despliegue público
 
 El frontend se publica en Vercel y la API Java en Render; PostgreSQL se aloja en Neon.
-El directorio `frontend/` todavía contiene la pantalla inicial de Vite/React y no consume
-la API, por lo que desplegarlo ahora hará pública esa plantilla, no una interfaz CRM completa.
+El frontend ofrece acceso/registro, resumen de métricas, listado y gestión de contactos,
+historial de actividad y exportación CSV. Se conecta a la API mediante Fetch.
 
 ### Frontend (Vercel)
 
 1. Importa este repositorio en [Vercel](https://vercel.com/new).
 2. Selecciona `frontend` como **Root Directory** y deja que Vercel detecte Vite.
 3. Usa `npm run build` como comando de build y `dist` como directorio de salida si Vercel
-   no los detecta automáticamente. No se requieren variables de entorno por ahora.
+   no los detecta automáticamente.
+4. Configura `VITE_API_URL` con la URL pública del backend (por ejemplo,
+   `https://no-country-crm-api.onrender.com`) y vuelve a desplegar si el backend cambia.
+   En desarrollo, el frontend usa esta misma URL por defecto.
+5. Si cambias el dominio de Vercel, actualiza `APP_CORS_ALLOWED_ORIGIN_PATTERNS` en Render
+   para permitir las solicitudes del nuevo frontend.
 
 ### Base de datos (Neon)
 
